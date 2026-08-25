@@ -1,13 +1,11 @@
 cff-version: 1.2.0
-message: "If you use this cross-formula Evidence Qualification Framework topology benchmark, please cite the archived release."
-title: "SQRCD Evidence Qualification Framework: cross-formula topology benchmark"
+message: "If you use this counterfactual formula-discrimination benchmark, please cite the final archived release."
+title: "SQRCD counterfactual formula-discrimination benchmark: data, code and reproducibility materials"
 type: software
-version: 7.1.0
+version: 12.0.0-rc1
 authors:
   - family-names: Yang
     given-names: Junyi
     orcid: "https://orcid.org/0000-0001-7145-1122"
 repository-code: "https://github.com/Jeerryyoung/SQRCD_EQF"
-doi: "10.5281/zenodo.21873862"
 license: GPL-3.0-only
-date-released: 2026-08-20

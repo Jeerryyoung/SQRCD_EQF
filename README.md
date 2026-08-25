@@ -1,14 +1,16 @@
-# SQRCD Evidence Qualification Framework
+# SQRCD counterfactual formula-discrimination benchmark
 
-This repository contains the public computational materials for the Evidence Qualification Framework (EQF) study. EQF evaluates whether evidence assembled for a traditional medicine formula is sufficiently specified for formula-level mechanistic interpretation. SQRCD is the case study, and fourteen independently specified formulae form a cross-formula portability benchmark. The manuscript is currently unpublished; this repository is a journal-independent code, data-product and reproducibility archive.
+This repository contains journal-independent computational materials for a counterfactual benchmark of annotation-level formula discrimination. The primary analysis asks whether deletion robustness and target coverage distinguish fixed-composition herbal formulae beyond topology-controlled alternatives. The Evidence Qualification Framework (EQF) is retained as a downstream claim-control layer: topology-compatible results are not promoted to therapeutic mechanisms without qualifying chemical, human and perturbational evidence. The manuscript is currently unpublished.
+
+The `v12-final-lock` branch is a submission-candidate snapshot. It is not an accepted publication and is not yet a formal GitHub release.
 
 ## Linked research records
 
 - Time-stamped registration: [OSF n6gjy](https://osf.io/n6gjy/)
-- Versioned research archive: [Zenodo DOI 10.5281/zenodo.21873862](https://doi.org/10.5281/zenodo.21873862)
+- Public baseline archive: [Zenodo DOI 10.5281/zenodo.22031358](https://doi.org/10.5281/zenodo.22031358)
 - Public code repository: [Jeerryyoung/SQRCD_EQF](https://github.com/Jeerryyoung/SQRCD_EQF)
 
-The three services have different roles. OSF preserves the registered analysis intent and amendments; GitHub provides version-controlled code and lightweight derived outputs; Zenodo archives immutable research snapshots cited by DOI. Future manuscript versions should cite a Git tag and the matching Zenodo version DOI, not a moving branch alone.
+The three services have different roles. OSF preserves the registered analysis intent and amendments; GitHub provides version-controlled code and lightweight derived outputs; Zenodo archives immutable research snapshots cited by DOI. The V12 archive is being prepared as a new Zenodo version. Until that version is published and independently downloadable, the public baseline DOI must not be described as containing the V12 final-lock files. A final manuscript should cite a Git tag and the matching version-specific Zenodo DOI, not this moving branch alone.
 
 ## Public contents
 
@@ -20,6 +22,10 @@ The three services have different roles. OSF preserves the registered analysis i
 - `journal_neutral_release/`: compact journal-independent release package, including the readable supplementary PDF, core machine-readable outputs ZIP, de-identified paired assessor ratings CSV, and data/code manifest.
 - `docs/`: data-access, archive-linkage and release instructions.
 - `provenance/`: release checksums and provenance metadata.
+- `results/counterfactual_v12/`: global 60-test false-discovery-rate sensitivity, cross-null exception stability and matching-balance diagnostics.
+- `figures/v12/`: V12 figure files generated from the locked summaries.
+- `scripts/v12/`: V12 final-lock analysis and figure-generation scripts.
+- `docs/v12/`: release notes, checksums and draft Zenodo metadata.
 
 ## Deliberately excluded
 
@@ -43,7 +49,7 @@ python -m pip install -r requirements.txt
 
 ## Citation
 
-Use the metadata in `CITATION.cff`. For any future manuscript version, replace provisional software/archive identifiers with the final Git tag and matching Zenodo version DOI.
+Use the metadata in `CITATION.cff` for this release candidate. Replace the release-candidate version with the final Git tag and matching Zenodo version DOI only after both are publicly resolvable.
 
 ## License
 
