@@ -2,7 +2,7 @@
   "metadata": {
     "title": "SQRCD counterfactual formula-discrimination benchmark: data, code and reproducibility materials",
     "upload_type": "dataset",
-    "description": "Journal-neutral data, code and reproducibility archive supporting a counterfactual benchmark of annotation-level formula discrimination. The archive does not indicate acceptance or publication by any journal.",
+    "description": "This journal-neutral archive contains the data, code and reproducibility materials supporting the computational study \"Network robustness does not imply formula discrimination in annotation-based herbal pharmacology.\" It includes complete 15,000-replicate counterfactual null metrics for 15 fixed-composition formulae, matching-balance diagnostics, global 60-test multiple-testing sensitivity analyses, cross-null classifications, figure-source data, scripts, random seeds, environment information, de-identified paired ratings and checksums. SQRCD is used as the exhaustive 16-herb case study. The archive supports reproducibility of annotation-level topology and formula-discrimination analyses and does not constitute evidence of therapeutic efficacy or a validated mechanism. Code components are licensed separately under GPL-3.0-only as specified in the GitHub repository.",
     "creators": [
       {
         "name": "Yang, Junyi",
@@ -30,11 +30,16 @@
     ],
     "version": "13.0.0",
     "keywords": [
+      "network pharmacology",
+      "herbal pharmacology",
       "counterfactual benchmark",
       "formula discrimination",
       "annotation topology",
-      "network robustness",
-      "herbal pharmacology"
+      "reproducibility",
+      "Formula Discrimination Index",
+      "Shenqi Runchang Decoction",
+      "evidence qualification",
+      "computational pharmacology"
     ],
     "license": "cc-by-4.0",
     "related_identifiers": [
@@ -45,7 +50,7 @@
       },
       {
         "identifier": "https://osf.io/n6gjy/",
-        "relation": "isSupplementTo",
+        "relation": "isDocumentedBy",
         "scheme": "url"
       }
     ],

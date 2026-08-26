@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "If you use this counterfactual formula-discrimination benchmark, please cite the final archived release."
+message: "If you use this counterfactual formula-discrimination benchmark, please cite the versioned Zenodo archive and associated manuscript."
 title: "SQRCD counterfactual formula-discrimination benchmark: data, code and reproducibility materials"
 type: software
 version: 13.0.0-rc1
@@ -7,5 +7,17 @@ authors:
   - family-names: Yang
     given-names: Junyi
     orcid: "https://orcid.org/0000-0001-7145-1122"
+  - family-names: Zhao
+    given-names: Xizhong
+  - family-names: Tang
+    given-names: Ping
+  - family-names: Chen
+    given-names: Ying
+  - family-names: Zhao
+    given-names: Qiang
+  - family-names: Kang
+    given-names: Jin
+  - family-names: Mao
+    given-names: Hong
 repository-code: "https://github.com/Jeerryyoung/SQRCD_EQF"
 license: GPL-3.0-only

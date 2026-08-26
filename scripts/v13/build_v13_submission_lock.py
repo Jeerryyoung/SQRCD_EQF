@@ -19,8 +19,14 @@ from docx.oxml.ns import qn
 from docx.shared import Inches, Pt
 
 
-PROJECT = Path(os.environ.get("SQRCD_PROJECT_ROOT", Path(__file__).resolve().parents[2]))
-ROOT = PROJECT / "SQRCD_scheme1_16herb_ablation_reversal_2026-07-29"
+REPOSITORY = Path(__file__).resolve().parents[2]
+PROJECT = Path(os.environ.get("SQRCD_PROJECT_ROOT", REPOSITORY))
+ROOT = Path(
+    os.environ.get(
+        "SQRCD_ANALYSIS_ROOT",
+        PROJECT / "SQRCD_scheme1_16herb_ablation_reversal_2026-07-29",
+    )
+)
 V13 = ROOT / "生信V13"
 V10 = V13  # compatibility alias for inherited helper functions
 V9 = ROOT / "生信V9"
@@ -32,7 +38,12 @@ V9_SUPP = V9 / "07_manuscript" / "SQRCD_EQF_V9_supplementary_information.docx"
 V9_FIG = V9 / "05_figures"
 V9_EQF = V9 / "02_eqf"
 V9_BUILDER = V9 / "scripts" / "16_build_v9_manuscript.py"
-SOFFICE = Path(os.environ.get("SOFFICE_PATH", r"C:\Program Files\LibreOffice\program\soffice.exe"))
+SOFFICE = Path(
+    os.environ.get(
+        "LIBREOFFICE_PATH",
+        shutil.which("soffice") or r"C:\Program Files\LibreOffice\program\soffice.exe",
+    )
+)
 
 
 def load_module(path: Path, name: str):
@@ -50,6 +61,14 @@ AUTHORS = "Junyi Yang a,b,1,*, Xizhong Zhao a,b,1, Ping Tang a,b, Ying Chen a,b,
 AFFIL_A = "a Department of Anorectal Surgery, The Sichuan First Hospital of Traditional Chinese Medicine, Chengdu, 610031, China"
 AFFIL_B = "b Department of Anorectal Surgery, Institute of Traditional Chinese Medicine, Sichuan Academy of Chinese Medicine, Chengdu, 610031, China"
 CORR = "* Corresponding author: Junyi Yang, Department of Anorectal Surgery, The Sichuan First Hospital of Traditional Chinese Medicine, No. 20, Sidao Street, Qingyang District, Chengdu, Sichuan Province, 610031, China. E-mail: yangjunyi@sc2zyy.com; Tel: +86 02868890167. ORCID: 0000-0001-7145-1122."
+
+V13_FIGURE_LEGENDS = {
+    1: "Figure 1. Counterfactual benchmark and claim-control workflow. Observed formula networks entered deletion perturbation, increasingly constrained pseudo-formula nulls and herb-label identity disruption. FDI, empirical percentiles, two-sided empirical P values and BH-adjusted q values separated topology-compatible networks from annotation-level exceptions before evidence qualification.",
+    2: "Figure 2. Complete SQRCD enumeration in the disease-supported universe. (A) Median retention and 5th–95th percentile envelopes are shown across 65,535 non-empty subsets. (B) Target and compound retention are displayed for each subset. (C) Disease-supported target and provisional compound FDI values are shown; 0.5 is the non-redundant upper bound.",
+    3: "Figure 3. Discrimination across the harmonized cross-formula topology universe. (A) Compound and target FDI values are paired for 15 formulae. (B) Mean LOHO target retention is compared descriptively with target FDI; the star identifies SQRCD.",
+    4: "Figure 4. Increasingly constrained pseudo-formula counterfactuals. Observed target FDI is compared with null medians and empirical 95% intervals under (A) herb-count-only, (B) target-degree and (C) joint target-plus-compound-degree matching. Orange points fall outside the interval; black outlines indicate BH-adjusted q < 0.05.",
+    5: "Figure 5. Herb-label identity disruption. Observed target FDI is compared with null medians and empirical 95% intervals after endpoints were reassigned while retaining herb edge counts and global endpoint multisets. Only BH-adjusted q values are printed for outside-interval formulae; black outlines indicate q < 0.05.",
+}
 
 REFERENCES = [
     "1. Lee WY, Lee CY, Kim YS, Kim CE. The methodological trends of traditional herbal medicine employing network pharmacology. Biomolecules. 2019;9(8):362. doi:10.3390/biom9080362.",
@@ -93,9 +112,54 @@ def h(doc: Document, text: str, level: int = 1):
     return paragraph
 
 
-def add_figure(doc: Document, filename: str, width: float = 6.5):
+def add_figure(doc: Document, filename: str, width: float = 6.5, legend: str | None = None):
     paragraph = doc.add_paragraph(); paragraph.alignment = WD_ALIGN_PARAGRAPH.CENTER
     paragraph.add_run().add_picture(str(FIGURES / filename), width=Inches(width))
+    paragraph.paragraph_format.space_after = Pt(2)
+    paragraph.paragraph_format.keep_with_next = bool(legend)
+    if legend:
+        caption = doc.add_paragraph()
+        caption.paragraph_format.line_spacing = 1.0
+        caption.paragraph_format.space_before = Pt(2)
+        caption.paragraph_format.space_after = Pt(8)
+        caption.paragraph_format.keep_together = True
+        label, remainder = legend.split(".", 1)
+        label_run = caption.add_run(label + ".")
+        label_run.bold = True
+        body_run = caption.add_run(remainder)
+        for run in (label_run, body_run):
+            run.font.name = "Times New Roman"
+            run.font.size = Pt(9)
+
+
+def add_supplementary_figure(
+    doc: Document,
+    title: str,
+    image: Path,
+    caption: str,
+    width: float = 9.55,
+    force_page_break: bool = True,
+):
+    """Place a supplementary figure and its complete legend on the same page."""
+    if force_page_break:
+        doc.add_page_break()
+    image_paragraph = doc.add_paragraph()
+    image_paragraph.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    image_paragraph.paragraph_format.keep_with_next = True
+    image_paragraph.paragraph_format.space_after = Pt(3)
+    image_paragraph.add_run().add_picture(str(image), width=Inches(width))
+    legend_paragraph = doc.add_paragraph()
+    legend_paragraph.paragraph_format.line_spacing = 1.0
+    legend_paragraph.paragraph_format.space_before = Pt(2)
+    legend_paragraph.paragraph_format.space_after = Pt(4)
+    legend_paragraph.paragraph_format.keep_together = True
+    label, short_title = [part.strip() for part in title.split("|", 1)]
+    label_run = legend_paragraph.add_run(label + ". ")
+    label_run.bold = True
+    body_run = legend_paragraph.add_run(short_title.rstrip(".") + ". " + caption)
+    for run in (label_run, body_run):
+        run.font.name = "Arial"
+        run.font.size = Pt(9)
 
 
 def add_equation(doc: Document, text: str):
@@ -538,7 +602,7 @@ def build_main_v13() -> Path:
     p(doc, "Network pharmacology has made multi-component herbal-formula analysis technically accessible. Methodological studies have nevertheless shown that target sets, hub genes, enrichment profiles and deletion robustness depend strongly on annotation coverage and database architecture [1-3]. Major traditional-medicine platforms expand the available chemical and target universe but do not by themselves establish formula specificity [4-8].")
     p(doc, "The distinction between robustness and discrimination is central. Robustness asks whether an output persists after perturbing an observed formula. Discrimination asks whether the observed formula separates from plausible alternatives after controlling for formula size and annotation topology. If robustness reflected formula-level specificity, observed formulae should separate from topology-controlled counterfactuals. If they do not, a coherent network can be reproduced without preserving the original composition.")
     p(doc, "SQRCD was used as the exhaustive case study, followed by 14 independently specified fixed-composition formulae. We combined a complete subset lattice, FDI, increasingly constrained pseudo-formula nulls, identity-disrupting label permutation and matching-balance diagnostics. An Evidence Qualification Framework (EQF) was retained only as the downstream claim-control layer. The analysis therefore tests annotation structure and claim eligibility; it does not estimate efficacy, herbal compatibility, exposure or target engagement.")
-    add_figure(doc, "Figure1_counterfactual_workflow_V13.png", width=6.35)
+    add_figure(doc, "Figure1_counterfactual_workflow_V13.png", width=6.25, legend=V13_FIGURE_LEGENDS[1])
 
     h(doc, "Methods")
     h(doc, "Study design and interpretive boundary", 2)
@@ -572,21 +636,21 @@ def build_main_v13() -> Path:
     h(doc, "Results")
     h(doc, "Complete SQRCD subformulae revealed a robustness-discrimination mismatch", 2)
     p(doc, "Within the disease-supported SQRCD universe, target annotations decayed more slowly than provisional compound annotations across all 65,535 non-empty subformulae. Disease-supported target FDI was 0.352, whereas provisional compound FDI was 0.451. Among the 12,870 eight-herb subformulae, 16.8% retained at least 80% of full-formula target coverage. Thus high local and intermediate-scale retention did not translate into strong global composition discrimination.")
-    add_figure(doc, "Figure2_complete_subformula_V13.png", width=6.5)
+    add_figure(doc, "Figure2_complete_subformula_V13.png", width=6.35, legend=V13_FIGURE_LEGENDS[2])
 
     h(doc, "The mismatch generalized across 14 comparator formulae", 2)
     p(doc, f"In the harmonized topology universe, target FDI was lower than compound FDI in all 15 formulae. Median target FDI was {key['target_fdi_median']:.3f}, compared with median compound FDI {key['compound_fdi_median']:.3f}, while median mean LOHO target retention remained {key['target_mean_loho_retention_median']:.3f}. SQRCD harmonized-topology target FDI was {key['sqrcd_target_fdi']:.3f}, distinct from its disease-supported value of 0.352, and its mean LOHO target retention was {key['sqrcd_target_mean_loho_retention']:.3f}.")
-    add_figure(doc, "Figure3_formula_discrimination_V13.png", width=6.65)
+    add_figure(doc, "Figure3_formula_discrimination_V13.png", width=6.45, legend=V13_FIGURE_LEGENDS[3])
 
     h(doc, "Counterfactual nulls reproduced most observed target-FDI values", 2)
     p(doc, "Under herb-count-only and target-degree matching, 14 of 15 observed target-FDI values lay within their formula-specific empirical 95% intervals. F020 exceeded the upper interval in both nulls and remained significant after correction (q = 0.008 and q = 0.022). Under joint target-plus-compound-degree matching, 12 of 15 remained within their intervals. SQRCD, F007 and F020 exceeded the upper limits; SQRCD had two-sided empirical P = 0.030 and q = 0.150, whereas F007 (q = 0.004) and F020 (q = 0.002) remained FDR-stable. The global 60-test sensitivity retained 8 tests across 5 formulae at q < 0.05 and did not alter the classification of SQRCD.")
     p(doc, f"Balance diagnostics exposed a trade-off. Across formulae, the median absolute compound-degree SMD decreased from {diagnostics['median_abs_compound_smd_target_null']:.3f} under target-degree matching to {diagnostics['median_abs_compound_smd_joint_null']:.3f} under joint matching, improving for {int(diagnostics['formulae_joint_improved_compound_balance_n'])}/15 formulae. Median absolute target-degree SMD increased from {diagnostics['median_abs_target_smd_target_null']:.3f} to {diagnostics['median_abs_target_smd_joint_null']:.3f} and improved for only {int(diagnostics['formulae_joint_improved_target_balance_n'])}/15. Joint matching therefore strengthened compound-degree control but did not uniformly improve overall degree balance.")
-    add_figure(doc, "Figure4_counterfactual_nulls_V13.png", width=6.5)
+    add_figure(doc, "Figure4_counterfactual_nulls_V13.png", width=6.35, legend=V13_FIGURE_LEGENDS[4])
 
     h(doc, "Identity disruption separated topology-compatible networks from exceptions", 2)
     p(doc, f"Nine of 15 observed target-FDI values, including SQRCD (two-sided empirical P = {perm_sq.empirical_p_two_sided:.3f}; q = {perm_sq.bh_fdr:.3f}), remained within the herb-label permutation interval. F001, F002, F005, F012, F013 and F020 lay outside; five remained significant after correction, whereas F002 did not (q = 0.101). F020 was the only cross-null FDR-stable exception across all four null families. F007 was specific to the joint-degree null. These labels describe annotation architecture and do not establish pharmacological specificity.")
     p(doc, "Interval classifications were unchanged from 5,000 through 15,000 replicates for all four null families; the label-permutation count stabilized at nine by 5,000 replicates.")
-    add_figure(doc, "Figure5_label_permutation_V13.png", width=6.35)
+    add_figure(doc, "Figure5_label_permutation_V13.png", width=6.25, legend=V13_FIGURE_LEGENDS[5])
 
     h(doc, "Evidence qualification restricted downstream interpretation", 2)
     p(doc, "Identity and topology modules remained usable, but preparation-matched chemistry, causal human evidence, a formula-specific perturbation signature and structural-pair eligibility were incomplete or not estimable. The paired assessment yielded 689/750 exact four-state agreements (91.9%; κ = 0.847). The structural domain had 0/60 exact agreements because stopped and not estimable were applied systematically differently; collapsing those states in a sensitivity analysis increased agreement to 749/750 without re-rating or adjudication.")
@@ -622,20 +686,6 @@ def build_main_v13() -> Path:
     p(doc, "Not applicable. The manuscript contains no identifiable individual-level data, personal images or case details.")
     h(doc, "Competing interests", 2)
     p(doc, "The authors declare no competing interests.")
-    h(doc, "Figure legends")
-    legends = [
-        "Figure 1. Counterfactual benchmark and claim-control workflow. Observed formula networks entered deletion perturbation, increasingly constrained pseudo-formula nulls and herb-label identity disruption. FDI, empirical percentiles, two-sided empirical P values and BH-adjusted q values separated topology-compatible networks from annotation-level exceptions before evidence qualification.",
-        "Figure 2. Complete SQRCD enumeration in the disease-supported universe. (A) Median retention and 5th–95th percentile envelopes are shown across 65,535 non-empty subsets. (B) Target and compound retention are displayed for each subset. (C) Disease-supported target and provisional compound FDI values are shown; 0.5 is the non-redundant upper bound.",
-        "Figure 3. Discrimination across the harmonized cross-formula topology universe. (A) Compound and target FDI values are paired for 15 formulae. (B) Mean LOHO target retention is compared descriptively with target FDI; the star identifies SQRCD.",
-        "Figure 4. Increasingly constrained pseudo-formula counterfactuals. Observed target FDI is compared with null medians and empirical 95% intervals under (A) herb-count-only, (B) target-degree and (C) joint target-plus-compound-degree matching. Orange points fall outside the interval; black outlines indicate BH-adjusted q < 0.05.",
-        "Figure 5. Herb-label identity disruption. Observed target FDI is compared with null medians and empirical 95% intervals after endpoints were reassigned while retaining herb edge counts and global endpoint multisets. Only BH-adjusted q values are printed for outside-interval formulae; black outlines indicate q < 0.05.",
-    ]
-    for legend in legends:
-        legend_paragraph = p(doc, legend)
-        legend_paragraph.paragraph_format.line_spacing = 1.15
-        legend_paragraph.paragraph_format.space_after = Pt(4)
-        for run in legend_paragraph.runs:
-            run.font.size = Pt(10)
     v9.set_alt_texts(doc, [
         "Counterfactual workflow ending in evidence qualification and claim control.",
         "Complete SQRCD subset retention landscape and disease-supported FDI.",
@@ -731,8 +781,8 @@ def build_supplement_v13() -> Path:
     v9.add_table(doc, "Supplementary Table S8B | Compound-degree balance diagnostics", "Median, 2.5th–97.5th percentile interval and proportion with |SMD| < 0.1 are shown for 15,000 replicates per formula and null.", pretty_frame(balance_table("compound")), 7.1)
     v9.add_table(doc, "Supplementary Table S9 | Cross-null exception stability", "Statuses are annotation-level only. In/Out denotes empirical 95% interval membership; q is BH-adjusted within each 15-formula null family.", pretty_frame(exception_table()), 6.9)
     v9.add_table(doc, "Supplementary Table S10 | Global 60-test BH sensitivity", "Per-null-family correction is primary; this table applies one conservative BH adjustment to all 60 target-FDI tests.", pretty_frame(global_bh_table()), 7.0)
-    v9.add_figure(doc, "Supplementary Figure S1 | Matching-balance diagnostics", FIGURES / "Supplementary_Figure_matching_balance_V13.png", "Dashed lines mark |SMD| = 0.1. Joint matching improved compound-degree balance for most formulae but did not uniformly improve target-degree balance.", width=9.5)
-    v9.add_figure(doc, "Supplementary Figure S2 | Null-replicate convergence", FIGURES / "Supplementary_Figure_null_convergence.png", "Interval counts and SQRCD empirical P values stabilized by 5,000 replicates.", width=9.4)
+    add_supplementary_figure(doc, "Supplementary Figure S1 | Matching-balance diagnostics", FIGURES / "Supplementary_Figure_matching_balance_V13.png", "Dashed lines mark |SMD| = 0.1. Joint matching improved compound-degree balance for most formulae but did not uniformly improve target-degree balance.", width=9.5)
+    add_supplementary_figure(doc, "Supplementary Figure S2 | Null-replicate convergence", FIGURES / "Supplementary_Figure_null_convergence.png", "Interval counts and SQRCD empirical P values stabilized by 5,000 replicates.", width=9.4)
 
     doc.add_heading("Supplementary Part II | Baseline annotation characterization", 1)
     baseline_specs = [
@@ -753,11 +803,11 @@ def build_supplement_v13() -> Path:
     ]
     for title_text, note, frame, size in baseline_specs:
         v9.add_table(doc, title_text, note, pretty_frame(frame), size)
-    v9.add_figure(doc, "Supplementary Figure S3 | Compound entity harmonization", V9_FIG / "Supplementary_Figure_S3_compound_harmonization_V9.png", "Native identifiers and normalized names are compared; uniform structure identifiers were unavailable.", width=9.2)
-    v9.add_figure(doc, "Supplementary Figure S4 | Network size versus target FDI", FIGURES / "Supplementary_Figure_network_size_V13.png", "The association is descriptive and is not used as an independent biological result.", width=7.4)
-    v9.add_figure(doc, "Supplementary Figure S5 | Crude-mass-weighted sensitivity", FIGURES / "Supplementary_Figure_crude_mass_V13.png", "Retained crude-mass fraction is an annotation sensitivity variable and does not represent exposure.", width=8.2)
-    v9.add_figure(doc, "Supplementary Figure S6 | Structural decomposition of FDI", FIGURES / "Supplementary_Figure_structural_decomposition.png", "The redundancy relation is a metric-behaviour check, not independent validation.", width=9.0)
-    v9.add_figure(doc, "Supplementary Figure S7 | Degree-preserving rewiring null", V9_FIG / "Supplementary_Figure_S8_degree_null_V9.png", "Concentration metrics are compared with a degree-preserving null.", width=9.0)
+    add_supplementary_figure(doc, "Supplementary Figure S3 | Compound entity harmonization", V9_FIG / "Supplementary_Figure_S3_compound_harmonization_V9.png", "Native identifiers and normalized names are compared; uniform structure identifiers were unavailable.", width=9.2)
+    add_supplementary_figure(doc, "Supplementary Figure S4 | Network size versus target FDI", FIGURES / "Supplementary_Figure_network_size_V13.png", "The association is descriptive and is not used as an independent biological result.", width=7.4)
+    add_supplementary_figure(doc, "Supplementary Figure S5 | Crude-mass-weighted sensitivity", FIGURES / "Supplementary_Figure_crude_mass_V13.png", "Retained crude-mass fraction is an annotation sensitivity variable and does not represent exposure.", width=8.2)
+    add_supplementary_figure(doc, "Supplementary Figure S6 | Structural decomposition of FDI", FIGURES / "Supplementary_Figure_structural_decomposition.png", "The redundancy relation is a metric-behaviour check, not independent validation.", width=9.0)
+    add_supplementary_figure(doc, "Supplementary Figure S7 | Degree-preserving rewiring null", V9_FIG / "Supplementary_Figure_S8_degree_null_V9.png", "Concentration metrics are compared with a degree-preserving null.", width=9.0)
 
     doc.add_heading("Supplementary Part III | Evidence-qualification audits", 1)
     audit_specs = [
@@ -777,10 +827,10 @@ def build_supplement_v13() -> Path:
     ]
     for title_text, note, frame, size in audit_specs:
         v9.add_table(doc, title_text, note, pretty_frame(frame), size)
-    v9.add_figure(doc, "Supplementary Figure S8 | Unified domain-state portability", V9_FIG / "Supplementary_Figure_S5_domain_portability_V8.png", "All formulae use the same eight-domain vocabulary.", width=9.45)
-    v9.add_figure(doc, "Supplementary Figure S9 | Domain-level inter-rater disagreement", V9_FIG / "Supplementary_Figure_S6_disagreement_domains_V9.png", "The stopped-versus-not-estimable boundary accounts for almost all disagreements.", width=9.45)
-    v9.add_figure(doc, "Supplementary Figure S10 | Leave-one-formula-out κ sensitivity", V9_FIG / "Supplementary_Figure_S7_LOFO_kappa_V9.png", "Four-state and unavailable-state-collapsed results are shown on appropriate scales.", width=9.45)
-    v9.add_figure(doc, "Supplementary Figure S11 | EQF gate profile after counterfactual testing", FIGURES / "Figure6_eqf_gate_profile.png", "EQF is the downstream claim-control layer rather than the primary result.", width=9.45)
+    add_supplementary_figure(doc, "Supplementary Figure S8 | Unified domain-state portability", V9_FIG / "Supplementary_Figure_S5_domain_portability_V8.png", "All formulae use the same eight-domain vocabulary.", width=9.45)
+    add_supplementary_figure(doc, "Supplementary Figure S9 | Domain-level inter-rater disagreement", V9_FIG / "Supplementary_Figure_S6_disagreement_domains_V9.png", "The stopped-versus-not-estimable boundary accounts for almost all disagreements.", width=9.45)
+    add_supplementary_figure(doc, "Supplementary Figure S10 | Leave-one-formula-out κ sensitivity", V9_FIG / "Supplementary_Figure_S7_LOFO_kappa_V9.png", "Four-state and unavailable-state-collapsed results are shown on appropriate scales.", width=8.75, force_page_break=False)
+    add_supplementary_figure(doc, "Supplementary Figure S11 | EQF gate profile after counterfactual testing", FIGURES / "Figure6_eqf_gate_profile.png", "EQF is the downstream claim-control layer rather than the primary result.", width=9.45)
     doc.add_heading("Supplementary Data Files", 1)
     doc.add_paragraph("SQRCD_counterfactual_benchmark_V13_data_and_code.zip contains complete 15,000-replicate null metrics, matching-balance replicates and summaries, the global 60-test BH sensitivity, cross-null exception classifications, the full matching audit, baseline data, figures, scripts, de-identified paired ratings, the 50-item rubric, software information and checksums.")
     v9.set_alt_texts(doc, [f"Supplementary scientific figure S{i}." for i in range(1, 12)])
@@ -798,6 +848,7 @@ def build_archive_v13() -> Path:
         PROJECT / "scripts_temp" / "build_v13_submission_lock.py",
         PROJECT / "scripts_temp" / "build_v13_submission_materials.py",
         PROJECT / "scripts_temp" / "make_v13_contact_sheets.py",
+        PROJECT / "scripts_temp" / "regenerate_v13_figures.py",
     ]
     with zipfile.ZipFile(archive, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=6) as output:
         for folder, prefix in [(DATA, "data"), (RESULTS, "results"), (FIGURES, "figures")]:

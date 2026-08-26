@@ -17,13 +17,24 @@ from docx.enum.text import WD_ALIGN_PARAGRAPH
 from docx.shared import Inches, Pt
 
 
-PROJECT = Path(os.environ.get("SQRCD_PROJECT_ROOT", Path(__file__).resolve().parents[2]))
-ROOT = PROJECT / "SQRCD_scheme1_16herb_ablation_reversal_2026-07-29"
+REPOSITORY = Path(__file__).resolve().parents[2]
+PROJECT = Path(os.environ.get("SQRCD_PROJECT_ROOT", REPOSITORY))
+ROOT = Path(
+    os.environ.get(
+        "SQRCD_ANALYSIS_ROOT",
+        PROJECT / "SQRCD_scheme1_16herb_ablation_reversal_2026-07-29",
+    )
+)
 V13 = ROOT / "生信V13"
 MANU = V13 / "07_manuscript"
 SUBMISSION = V13 / "08_submission"
 REPOSITORY = V13 / "09_repository_update"
-SOFFICE = Path(os.environ.get("SOFFICE_PATH", r"C:\Program Files\LibreOffice\program\soffice.exe"))
+SOFFICE = Path(
+    os.environ.get(
+        "LIBREOFFICE_PATH",
+        shutil.which("soffice") or r"C:\Program Files\LibreOffice\program\soffice.exe",
+    )
+)
 
 TITLE = "Network robustness does not imply formula discrimination in annotation-based herbal pharmacology"
 AUTHORS = "Junyi Yang; Xizhong Zhao; Ping Tang; Ying Chen; Qiang Zhao; Jin Kang; Hong Mao"

@@ -4,7 +4,8 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageOps
 
 
-ROOT = Path(os.environ.get("V13_QA_ROOT", Path(__file__).resolve().parents[2] / "qa"))
+REPOSITORY = Path(__file__).resolve().parents[2]
+ROOT = Path(os.environ.get("SQRCD_V13_QA_ROOT", REPOSITORY / "qa"))
 
 
 def page_number(path: Path) -> int:
@@ -42,3 +43,5 @@ build(ROOT / "main_render_final", ROOT / "main_contact_final", "main")
 build(ROOT / "supp_render_final", ROOT / "supp_contact_final", "supp")
 build(ROOT / "cover_render_final", ROOT / "cover_contact_final", "cover")
 build(ROOT / "guide_render_final", ROOT / "guide_contact_final", "guide")
+build(ROOT / "main_render_final4", ROOT / "main_contact_final4", "main")
+build(ROOT / "supp_render_final4", ROOT / "supp_contact_final4", "supp")

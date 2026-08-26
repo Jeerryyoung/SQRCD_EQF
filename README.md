@@ -1,6 +1,6 @@
 # SQRCD counterfactual formula-discrimination benchmark
 
-This repository contains journal-independent computational materials for a counterfactual benchmark of annotation-level formula discrimination. The primary analysis asks whether deletion robustness and target coverage distinguish fixed-composition herbal formulae beyond topology-controlled alternatives. The Evidence Qualification Framework (EQF) is retained as a downstream claim-control layer: topology-compatible results are not promoted to therapeutic mechanisms without qualifying chemical, human and perturbational evidence. The manuscript is currently unpublished.
+This repository contains the public computational materials for the study *Network robustness does not imply formula discrimination in annotation-based herbal pharmacology*. The primary contribution is a counterfactual benchmark separating deletion robustness from annotation-level formula discrimination across 15 fixed-composition herbal formulae. SQRCD serves as the exhaustive 16-herb case study. The Evidence Qualification Framework (EQF) is retained as a downstream claim-control layer rather than as the primary analytical result. The manuscript is currently unpublished.
 
 The `v13-submission-lock` branch is a journal-neutral submission-candidate snapshot. It is not an accepted publication and is not yet a formal GitHub release.
 
