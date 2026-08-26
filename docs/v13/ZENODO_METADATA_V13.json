@@ -1,0 +1,54 @@
+{
+  "metadata": {
+    "title": "SQRCD counterfactual formula-discrimination benchmark: data, code and reproducibility materials",
+    "upload_type": "dataset",
+    "description": "Journal-neutral data, code and reproducibility archive supporting a counterfactual benchmark of annotation-level formula discrimination. The archive does not indicate acceptance or publication by any journal.",
+    "creators": [
+      {
+        "name": "Yang, Junyi",
+        "orcid": "0000-0001-7145-1122",
+        "affiliation": "The Sichuan First Hospital of Traditional Chinese Medicine"
+      },
+      {
+        "name": "Zhao, Xizhong"
+      },
+      {
+        "name": "Tang, Ping"
+      },
+      {
+        "name": "Chen, Ying"
+      },
+      {
+        "name": "Zhao, Qiang"
+      },
+      {
+        "name": "Kang, Jin"
+      },
+      {
+        "name": "Mao, Hong"
+      }
+    ],
+    "version": "13.0.0",
+    "keywords": [
+      "counterfactual benchmark",
+      "formula discrimination",
+      "annotation topology",
+      "network robustness",
+      "herbal pharmacology"
+    ],
+    "license": "cc-by-4.0",
+    "related_identifiers": [
+      {
+        "identifier": "https://github.com/Jeerryyoung/SQRCD_EQF",
+        "relation": "isSupplementTo",
+        "scheme": "url"
+      },
+      {
+        "identifier": "https://osf.io/n6gjy/",
+        "relation": "isSupplementTo",
+        "scheme": "url"
+      }
+    ],
+    "notes": "Create as a new version of the existing journal-neutral Zenodo concept record. Replace neither the concept DOI nor the version-specific DOI until publication is visibly confirmed."
+  }
+}
