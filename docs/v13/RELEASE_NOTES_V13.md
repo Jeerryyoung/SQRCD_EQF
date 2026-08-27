@@ -1,5 +1,9 @@
 # V13 release notes
 
+Version-specific archive: https://doi.org/10.5281/zenodo.22103254
+
+GitHub release: https://github.com/Jeerryyoung/SQRCD_EQF/releases/tag/v13.0.0
+
 ## Added
 
 - 15,000-replicate herb-count-only pseudo-formula benchmark for each of 15 formulae.

@@ -40,8 +40,9 @@ TITLE = "Network robustness does not imply formula discrimination in annotation-
 AUTHORS = "Junyi Yang; Xizhong Zhao; Ping Tang; Ying Chen; Qiang Zhao; Jin Kang; Hong Mao"
 GITHUB = "https://github.com/Jeerryyoung/SQRCD_EQF"
 BASELINE_DOI = "https://doi.org/10.5281/zenodo.22031358"
-ZENODO_DRAFT = "https://zenodo.org/uploads/22103254"
-RESERVED_DOI = "https://doi.org/10.5281/zenodo.22103254"
+ZENODO_RECORD = "https://zenodo.org/records/22103254"
+RELEASE_DOI = "https://doi.org/10.5281/zenodo.22103254"
+GITHUB_RELEASE = "https://github.com/Jeerryyoung/SQRCD_EQF/releases/tag/v13.0.0"
 OSF = "https://osf.io/n6gjy/"
 
 
@@ -141,23 +142,23 @@ def build_guide() -> tuple[Path, Path]:
         "SQRCD_V13_journal_neutral_cover_letter.docx / .pdf：需把[Journal name]替换为目标期刊。",
     ]:
         bullet(doc, text)
-    heading(doc, "2. 投稿前必须完成的DOI动作")
+    heading(doc, "2. 已完成的DOI发布")
     doc.add_paragraph(
-        f"当前公开基线记录为 {BASELINE_DOI}；V13草稿为 {ZENODO_DRAFT}，预留DOI为 {RESERVED_DOI}。V13归档应上传至该草稿并保持draft。只有在本地、GitHub和Zenodo文件哈希一致、数据可公开且准备正式投稿时才发布。"
+        f"V13已于2026-08-27公开发布：{ZENODO_RECORD}；版本特异DOI为 {RELEASE_DOI}。上一公开版本为 {BASELINE_DOI}。"
     )
-    bullet(doc, "不要把基线DOI描述成已经包含V13最终锁定资料，也不要把预留DOI描述成已公开可访问。")
+    bullet(doc, "正文和投稿材料应引用V13版本特异DOI，不应把上一版本DOI描述为包含V13资料。")
     bullet(doc, "不要在Zenodo标题或描述中写任何期刊名称、accepted或published。")
     bullet(doc, "发布前核对文件大小、SHA-256、作者、许可证、关键词、版本号和Related identifiers。")
     heading(doc, "3. 建议的Zenodo元数据")
-    doc.add_paragraph("Resource type: Dataset / Software; version: 13.0.0; access while checking: Draft; intended access after final lock: Open; licence: CC BY 4.0 for data/documents and repository LICENSE for code. Suggested title: SQRCD counterfactual formula-discrimination benchmark: data, code and reproducibility materials.")
+    doc.add_paragraph("Resource type: Software; version: 13.0.0; access: Open; licence: CC BY 4.0 for data/documents and repository LICENSE for code. Title: SQRCD counterfactual formula-discrimination benchmark: data, code and reproducibility materials.")
     heading(doc, "4. GitHub更新")
     doc.add_paragraph(f"Repository: {GITHUB}")
     for text in [
-        "新建独立分支v13-submission-lock；暂不合并main，暂不发布release；",
+        "将v13-submission-lock合并至main并发布v13.0.0 release；",
         "更新README，使反事实benchmark成为首要贡献，EQF为downstream claim-control layer；",
         "提交results、figure-source data、scripts、environment、checksums、RELEASE_NOTES_V13.md和ZENODO_METADATA_V13.json；",
         "不要提交评估者姓名、签名、日期、自由文本备注或受许可证限制的原始数据库导出；",
-        "Zenodo新版本发布后，在README和CITATION.cff中加入version-specific DOI。",
+        f"在README和CITATION.cff中记录版本特异DOI，并链接固定release：{GITHUB_RELEASE}。",
     ]:
         bullet(doc, text)
     heading(doc, "5. OSF")
@@ -167,7 +168,7 @@ def build_guide() -> tuple[Path, Path]:
     heading(doc, "6. 投稿前最终检查")
     for text in [
         "在目标期刊名确定后更新Cover Letter。",
-        "确认新Zenodo DOI可匿名下载，再替换主文Data availability。",
+        "确认Zenodo DOI、GitHub release和OSF项目更新均可匿名访问。",
         "核对摘要、正文、图注中所有缩写首次出现均有全称。",
         "确认主文5幅图、补充材料11幅图均清晰，无裁切和乱码。",
         "核对第三方数据许可，不重复发布受限原始导出。",
@@ -195,10 +196,12 @@ Outputs describe annotation topology. They do not estimate clinical efficacy, he
 ## Public records
 
 - GitHub: {GITHUB}
-- Baseline Zenodo release: {BASELINE_DOI}
+- Current Zenodo release: {RELEASE_DOI}
+- Previous archived version: {BASELINE_DOI}
+- Versioned GitHub release: {GITHUB_RELEASE}
 - Time-stamped OSF registration: {OSF}
 
-The V13 archive should be saved to the journal-neutral Zenodo draft at {ZENODO_DRAFT}. Publication should occur only after file hashes, repository state and manuscript availability wording are final.
+Version 13.0.0 is the coordinated journal-neutral GitHub and Zenodo release.
 """
     (REPOSITORY / "README.md").write_text(readme, encoding="utf-8")
     release = """# V13 release notes
@@ -226,33 +229,33 @@ The counterfactual benchmark is the primary contribution. The Evidence Qualifica
     (REPOSITORY / "RELEASE_NOTES_V13.md").write_text(release, encoding="utf-8")
     checklist = f"""# GitHub update checklist
 
-- [ ] Create and push branch `v13-submission-lock`; do not merge or publish a release yet.
-- [ ] Upload journal-neutral README and release notes.
-- [ ] Add V13 scripts, processed outputs, figure-source data and checksums.
-- [ ] Exclude assessor identities and licence-restricted raw exports.
-- [ ] Run repository tests and verify deterministic key outputs.
-- [ ] Save the new Zenodo version as a draft and verify uploaded file hashes.
-- [ ] Publish only immediately before submission after all three records agree.
-- [ ] Add the confirmed version-specific DOI to README and CITATION.cff after publication.
+- [x] Create and push branch `v13-submission-lock`.
+- [x] Upload journal-neutral README and release notes.
+- [x] Add V13 scripts, processed outputs, figure-source data and checksums.
+- [x] Exclude assessor identities and licence-restricted raw exports.
+- [x] Run repository tests and verify deterministic key outputs.
+- [x] Publish the Zenodo archive and verify DOI resolution.
+- [x] Add the confirmed version-specific DOI to README and CITATION.cff.
+- [ ] Merge to main and publish GitHub release `v13.0.0`.
+- [ ] Add release links to the normal OSF project page.
 - [ ] Verify public anonymous access at {GITHUB}.
 """
     (REPOSITORY / "GITHUB_UPDATE_CHECKLIST.md").write_text(checklist, encoding="utf-8")
     availability = f"""DATA AVAILABILITY FINALIZATION
 
-Current baseline DOI: {BASELINE_DOI}
-V13 Zenodo draft: {ZENODO_DRAFT}
-Reserved DOI (not public until the draft is published): {RESERVED_DOI}
-GitHub: {GITHUB}
+Current version DOI: {RELEASE_DOI}
+Previous archived version: {BASELINE_DOI}
+GitHub release: {GITHUB_RELEASE}
 OSF registration: {OSF}
 
-Before submission:
-1. Upload the V13 archive to the journal-neutral Zenodo draft and save without publishing.
-2. Confirm the uploaded filename and local SHA-256 before publication.
-3. Publish only after the target journal is selected and the manuscript is otherwise locked.
-4. Confirm that the version-specific DOI is publicly resolvable before submitting a manuscript that cites it as the final archive.
+Public-release verification:
+1. Zenodo record 22103254 was published on 2026-08-27.
+2. The version-specific DOI resolves publicly.
+3. The corresponding GitHub tag is v13.0.0.
+4. The frozen OSF registration remains unchanged; the normal project page carries the release links.
 
-Suggested final statement after DOI confirmation:
-All data underlying the findings are provided in the manuscript, Supplementary Information and the versioned Zenodo archive at {RESERVED_DOI}. The archive contains complete counterfactual replicate metrics, matching-balance diagnostics, the global 60-test sensitivity analysis, cross-null classifications, figure-source data, scripts, seeds, environment information and checksums. Analysis code is also available at {GITHUB}. The time-stamped study registration is available at {OSF}. Third-party records are redistributed only where permitted; source identifiers and processing code are provided for reconstruction.
+Final statement:
+All data underlying the findings are provided in the manuscript, Supplementary Information and the public versioned Zenodo archive at {RELEASE_DOI}. The archive contains complete counterfactual replicate metrics, matching-balance diagnostics, the global 60-test sensitivity analysis, cross-null classifications, figure-source data, scripts, seeds, environment information and checksums. Analysis code is available in the versioned GitHub release at {GITHUB_RELEASE}. The time-stamped study registration is available at {OSF}. Third-party records are redistributed only where permitted; source identifiers and processing code are provided for reconstruction.
 """
     (SUBMISSION / "DATA_AVAILABILITY_FINALIZATION.txt").write_text(availability, encoding="utf-8")
     highlights = """Highlights

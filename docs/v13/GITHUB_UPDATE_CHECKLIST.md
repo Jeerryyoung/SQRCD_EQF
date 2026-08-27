@@ -1,11 +1,12 @@
 # GitHub update checklist
 
-- [ ] Create and push branch `v13-submission-lock`; do not merge or publish a release yet.
-- [ ] Upload journal-neutral README and release notes.
-- [ ] Add V13 scripts, processed outputs, figure-source data and checksums.
-- [ ] Exclude assessor identities and licence-restricted raw exports.
-- [ ] Run repository tests and verify deterministic key outputs.
-- [ ] Save the new Zenodo version as a draft and verify uploaded file hashes.
-- [ ] Publish only immediately before submission after all three records agree.
-- [ ] Add the confirmed version-specific DOI to README and CITATION.cff after publication.
-- [ ] Verify public anonymous access at https://github.com/Jeerryyoung/SQRCD_EQF.
+- [x] Create and push branch `v13-submission-lock`.
+- [x] Upload journal-neutral README and release notes.
+- [x] Add V13 scripts, processed outputs, figure-source data and checksums.
+- [x] Exclude assessor identities and licence-restricted raw exports.
+- [x] Run repository tests and verify deterministic key outputs.
+- [x] Publish the Zenodo archive and verify public DOI resolution.
+- [x] Add the confirmed version-specific DOI to README and CITATION.cff.
+- [ ] Merge the release commit to `main` and publish GitHub release `v13.0.0`.
+- [ ] Add the coordinated V13 release links to the normal OSF project page.
+- [ ] Verify anonymous public access to GitHub, Zenodo and the OSF project update.

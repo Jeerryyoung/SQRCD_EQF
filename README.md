@@ -2,15 +2,17 @@
 
 This repository contains the public computational materials for the study *Network robustness does not imply formula discrimination in annotation-based herbal pharmacology*. The primary contribution is a counterfactual benchmark separating deletion robustness from annotation-level formula discrimination across 15 fixed-composition herbal formulae. SQRCD serves as the exhaustive 16-herb case study. The Evidence Qualification Framework (EQF) is retained as a downstream claim-control layer rather than as the primary analytical result. The manuscript is currently unpublished.
 
-The `v13-submission-lock` branch is a journal-neutral submission-candidate snapshot. It is not an accepted publication and is not yet a formal GitHub release.
+Version `v13.0.0` is the journal-neutral public release corresponding to the archived Zenodo research object. It does not indicate acceptance or publication by any journal.
 
 ## Linked research records
 
 - Time-stamped registration: [OSF n6gjy](https://osf.io/n6gjy/)
-- Public baseline archive: [Zenodo DOI 10.5281/zenodo.22031358](https://doi.org/10.5281/zenodo.22031358)
+- Current version archive: [Zenodo DOI 10.5281/zenodo.22103254](https://doi.org/10.5281/zenodo.22103254)
+- Previous archived version: [Zenodo DOI 10.5281/zenodo.22031358](https://doi.org/10.5281/zenodo.22031358)
 - Public code repository: [Jeerryyoung/SQRCD_EQF](https://github.com/Jeerryyoung/SQRCD_EQF)
+- Versioned code release: [v13.0.0](https://github.com/Jeerryyoung/SQRCD_EQF/releases/tag/v13.0.0)
 
-The three services have different roles. OSF preserves the registered analysis intent and amendments; GitHub provides version-controlled code and lightweight derived outputs; Zenodo archives immutable research snapshots cited by DOI. The V13 archive is being prepared in the Zenodo draft at record 22103254. Until that draft is published and independently downloadable, the public baseline DOI must not be described as containing the V13 submission-lock files. A final manuscript should cite a Git tag and the matching version-specific Zenodo DOI, not this moving branch alone.
+The three services have different roles. OSF preserves the time-stamped registration; GitHub provides version-controlled code and lightweight derived outputs; Zenodo archives the immutable research snapshot cited by DOI. Version `v13.0.0` and Zenodo DOI `10.5281/zenodo.22103254` are the coordinated public release pair.
 
 ## Public contents
 
@@ -25,7 +27,7 @@ The three services have different roles. OSF preserves the registered analysis i
 - `results/counterfactual_v13/`: global 60-test false-discovery-rate sensitivity, cross-null exception stability and matching-balance diagnostics.
 - `figures/v13/`: V13 figure files generated from the locked summaries.
 - `scripts/v13/`: V13 submission-lock document, figure and quality-control builders.
-- `docs/v13/`: release notes, checksums and draft Zenodo metadata.
+- `docs/v13/`: release notes, checksums and Zenodo metadata for version 13.0.0.
 
 ## Deliberately excluded
 
@@ -49,7 +51,7 @@ python -m pip install -r requirements.txt
 
 ## Citation
 
-Use the metadata in `CITATION.cff` for this release candidate. Replace the release-candidate version with the final Git tag and matching Zenodo version DOI only after both are publicly resolvable.
+Use the metadata in `CITATION.cff` and cite the version-specific Zenodo DOI `10.5281/zenodo.22103254` for this release.
 
 ## License
 

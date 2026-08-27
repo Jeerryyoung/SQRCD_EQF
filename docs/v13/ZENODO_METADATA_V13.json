@@ -54,6 +54,6 @@
         "scheme": "url"
       }
     ],
-    "notes": "Create as a new version of the existing journal-neutral Zenodo concept record. Replace neither the concept DOI nor the version-specific DOI until publication is visibly confirmed."
+    "notes": "Published as journal-neutral version 13.0.0 at https://doi.org/10.5281/zenodo.22103254 on 2026-08-27."
   }
 }
